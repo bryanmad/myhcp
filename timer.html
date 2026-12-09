@@ -43,7 +43,13 @@ input[type=text] {
   font-size: 3vw;
 }
 
-
+#secs {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  font-size: 6vw;
+}
 </style>
 
 </head>
@@ -55,12 +61,19 @@ input[type=text] {
 <div>ms: </div><input type="text" id="ms">
 <br><br>
 <button id="button">go</button>
-<br><br>
+<br>
 <div id="demo"></div>
-<br><br>
+<br>
 <progress value="0" max="10" id="progressBar"></progress>
+<br>
+<div id="secs">xxx</div>
 <br><br>
 <script>
+document.body.addEventListener("click", function (e) {
+	console.log("click");
+});
+
+
 document.getElementById("button").addEventListener("click", function (e) {
 t = document.getElementById("time").value;
 ms = document.getElementById("ms").value;	
@@ -150,6 +163,7 @@ var downloadTimer = setInterval(function(){
     clearInterval(downloadTimer);
   }
   document.getElementById("progressBar").value = 10 - timeleft + 1;
+  document.getElementById("secs").innerText = timeleft - 1;
   timeleft -= 1;
 }, 1000);
 }
