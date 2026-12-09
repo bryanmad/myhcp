@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Timer</title>
+    <link rel="stylesheet" href="style.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap');
+
+body {
+	color: white;
+	background: black;
+	font-size: 3vw;
+	font-family: "Poppins", sans-serif;
+}
+
+input[type=text] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  font-size: 3vw;
+}
+
+#button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  font-size: 3vw;
+}
+
+#progressBar {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  font-size: 3vw;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div>Time: </div><input type="text" id="time">
+<br><br>
+<div>ms: </div><input type="text" id="ms">
+<br><br>
+<button id="button">go</button>
+<br><br>
+<div id="demo"></div>
+
+<progress value="0" max="10" id="progressBar"></progress>
+
+<script>
+document.getElementById("button").addEventListener("click", function (e) {
+t = document.getElementById("time").value;
+ms = document.getElementById("ms").value;	
+document.getElementById("demo").innerText = t + " - " + ms;
+
+runAtSpecificTime(t, ms)
+
+
+
+});
+
+
+
+
+function preciseWait(targetTime) {
+    return new Promise((resolve) => {
+        // Map the future time to performance.now()
+        const performanceTarget = performance.now() + (targetTime - Date.now());
+
+        function poll() {
+
+            const now = performance.now();
+
+            if (now >= performanceTarget) {
+                resolve();
+                return;
+            }
+
+            const remaining = performanceTarget - now;
+
+            if (remaining > 5) {
+                setTimeout(poll, remaining - 5);
+                
+                setTimeout(countDown, remaining - 10000);
+                
+                
+            } else {
+                const channel = new MessageChannel();
+                channel.port1.onmessage = poll;
+                channel.port2.postMessage(null);
+            }
+
+        }
+
+        poll();
+
+    });
+
+}
+
+
+function runAtSpecificTime(time, ms) {
+var hours = time.split(":")[0];
+var mins = time.split(":")[1];
+    const now = new Date();
+    const target = new Date();
+    target.setHours(hours, mins, 0, 0);
+    var targetMs = target.getTime();
+ 
+ 
+    targetMs = targetMs - ms;
+
+
+
+    const runTask = async () => {
+        await preciseWait(targetMs);
+        await doColorChange();
+    };
+
+    runTask();
+
+}
+
+
+function doColorChange() {
+
+document.body.style.background = "yellow";
+}
+
+
+function countDown() {
+var timeleft = 10;
+var downloadTimer = setInterval(function(){
+  if(timeleft <= 0){
+    clearInterval(downloadTimer);
+  }
+  document.getElementById("progressBar").value = 10 - timeleft;
+  timeleft -= 1;
+}, 1000);
+}
+
+
+
+
+
+
+
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
