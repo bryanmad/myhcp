@@ -149,7 +149,7 @@ var downloadTimer = setInterval(function(){
   if(timeleft <= 0){
     clearInterval(downloadTimer);
   }
-  document.getElementById("progressBar").value = 10 - timeleft;
+  document.getElementById("progressBar").value = 10 - timeleft + 1;
   timeleft -= 1;
 }, 1000);
 }
