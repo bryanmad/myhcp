@@ -73,7 +73,7 @@ runAtSpecificTime(t, ms)
 });
 
 
-
+var hasRun = "no";
 
 function preciseWait(targetTime) {
     return new Promise((resolve) => {
@@ -93,9 +93,11 @@ function preciseWait(targetTime) {
 
             if (remaining > 5) {
                 setTimeout(poll, remaining - 5);
-                
+                // add progress bar
+                if (hasrun == "no"){
                 setTimeout(countDown, remaining - 10000);
-                
+                hasrun = "yes";
+                }
                 
             } else {
                 const channel = new MessageChannel();
