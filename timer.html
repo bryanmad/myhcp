@@ -33,11 +33,20 @@ input[type=text] {
   margin: 10px 0;
   box-sizing: border-box;
   font-size: 3vw;
+  background: lightGray;
+  transition: background 1s;
+  border-radius: 5px;  
 }
 
+#button:focus,
+#button:active {
+    background: dodgerBlue;
+    border:1px solid white;
+    border-radius: 5px;   
+}
 
 progress {
-  border-radius: 7px; 
+  border-radius:5px; 
   width: 80%;
   height: 10.5vh;
    padding-top: 12px;
