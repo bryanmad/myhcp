@@ -40,32 +40,24 @@ progress {
   border-radius: 7px; 
   width: 80%;
   height: 10.5vh;
-  //margin-left: -11.5%;
-  //box-shadow: 1px 1px 4px rgba( 0, 0, 0, 0.2 );
-  //margin-left: -11.5%;
    padding-top: 12px;
    padding-bottom: 12px;
 }
 
 progress::-webkit-progress-bar {
   background-color: dodgerBlue;
-  //border-radius: 7px;
   height:7vh;
 }
 progress::-webkit-progress-value {
   background-color: blue;
-  //border-radius: 7px;
-  box-shadow: 1px 1px 5px 3px rgba( 255, 0, 0, 0.8 );
 }
 progress::-moz-progress-bar {
  background-color: dodgerBlue;
-  //border-radius: 7px;
   height:7vh;
 }
 
 #progressBar {
   width: 100%;
-  //padding: 12px;
   margin: 10px 0;
   box-sizing: border-box;
   font-size: 3vw;
@@ -98,35 +90,32 @@ progress::-moz-progress-bar {
 <div id="secs">xxx</div>
 <br><br>
 <script>
+
 document.body.addEventListener("click", function (e) {
 	console.log("click");
 });
 
 
 document.getElementById("button").addEventListener("click", function (e) {
-t = document.getElementById("time").value;
-ms = document.getElementById("ms").value;	
-document.getElementById("demo").innerText = t + " - " + ms;
-runAtSpecificTime(t, ms)
+   var t = document.getElementById("time").value;
+   var ms = document.getElementById("ms").value;	
+   document.getElementById("demo").innerText = t + " - " + ms;
+   runAtSpecificTime(t, ms)
 });
+
 
 function preciseWait(targetTime) {
     return new Promise((resolve) => {
     	var indicateStartTime = targetTime - 10000;
         // Map the future time to performance.now()
         const performanceTarget = performance.now() + (targetTime - Date.now());
-
         function poll() {
-
             const now = performance.now();
-
             if (now >= performanceTarget) {
                 resolve();
                 return;
             }
-
             const remaining = performanceTarget - now;
-
             if (remaining > 5) {
                 setTimeout(poll, remaining - 5);                
             } else {
@@ -134,13 +123,9 @@ function preciseWait(targetTime) {
                 channel.port1.onmessage = poll;
                 channel.port2.postMessage(null);
             }
-
         }
-
         poll();
-
     });
-
 }
 
 
@@ -151,32 +136,24 @@ var mins = time.split(":")[1];
     const target = new Date();
     target.setHours(hours, mins, 0, 0);
     var targetMs = target.getTime();
- 
- 
     targetMs = targetMs - ms - 10000;
-
     const runTask = async () => {
         await preciseWait(targetMs);
         countDown();
     };
-
     runTask();
-
 }
 
 
 function doColorChange() {
-
-document.body.style.background = "cyan";
+   document.body.style.background = "cyan";
 }
-
 
 
 function interval(duration, fn){
    var running=true;
    var originalthis = this
-   this.baseline = undefined
-  
+   this.baseline = undefined 
    this.run = function(){
    if (running) {
       if(originalthis.baseline === undefined){
@@ -185,53 +162,37 @@ function interval(duration, fn){
       fn()
       var end = new Date().getTime()
       originalthis.baseline += duration
- 
       var nextTick = duration - (end - originalthis.baseline)
       if(nextTick<0){
          nextTick = 0
-      }
-    
+      }   
       originalthis.timer = setTimeout(function(){
          originalthis.run(end)
       }, nextTick)
    }
-
    this.stop = function(){
       clearTimeout(originalthis.timer)
       running=false;
    }
-
    }
 }
 
 
-
-
-
-
-
 function countDown() {
 var timeleft = 9;
-var timer = new interval(1000, function(){
-	
-	  console.log(timeleft + " " + new Date().getTime())
+var timer = new interval(1000, function(){	
+	console.log(timeleft + " " + new Date().getTime())
 	console.log(timeleft)
-  if(timeleft < 1){
-doColorChange();
-    timer.stop();
-  }
-  document.getElementById("progressBar").value = 10 - timeleft;
-  document.getElementById("secs").innerText = timeleft;
-  timeleft -= 1;
+    if(timeleft < 1){
+       doColorChange();
+       timer.stop();
+    }
+    document.getElementById("progressBar").value = 10 - timeleft;
+    document.getElementById("secs").innerText = timeleft;
+    timeleft -= 1;
 });
 timer.run();
 }
-
-
-
-
-
-
 
 
 </script>
