@@ -49,6 +49,7 @@ input[type=text] {
   margin: 10px 0;
   box-sizing: border-box;
   font-size: 6vw;
+  color: blue;
 }
 </style>
 
@@ -78,18 +79,12 @@ document.getElementById("button").addEventListener("click", function (e) {
 t = document.getElementById("time").value;
 ms = document.getElementById("ms").value;	
 document.getElementById("demo").innerText = t + " - " + ms;
-
 runAtSpecificTime(t, ms)
-
-
-
 });
-
-
-var hasRun = "no";
 
 function preciseWait(targetTime) {
     return new Promise((resolve) => {
+    	var indicateStartTime = targetTime - 10000;
         // Map the future time to performance.now()
         const performanceTarget = performance.now() + (targetTime - Date.now());
 
@@ -105,13 +100,7 @@ function preciseWait(targetTime) {
             const remaining = performanceTarget - now;
 
             if (remaining > 5) {
-                setTimeout(poll, remaining - 5);
-                // add progress bar
-                if (hasRun == "no"){
-                setTimeout(countDown, remaining - 10000);
-                hasRun = "yes";
-                }
-                
+                setTimeout(poll, remaining - 5);                
             } else {
                 const channel = new MessageChannel();
                 channel.port1.onmessage = poll;
@@ -136,13 +125,11 @@ var mins = time.split(":")[1];
     var targetMs = target.getTime();
  
  
-    targetMs = targetMs - ms;
-
-
+    targetMs = targetMs - ms - 10000;
 
     const runTask = async () => {
         await preciseWait(targetMs);
-        await doColorChange();
+        countDown();
     };
 
     runTask();
@@ -156,16 +143,60 @@ document.body.style.background = "yellow";
 }
 
 
+
+function interval(duration, fn){
+   var running=true;
+   var originalthis = this
+   this.baseline = undefined
+  
+   this.run = function(){
+   if (running) {
+      if(originalthis.baseline === undefined){
+         originalthis.baseline = new Date().getTime()
+      }
+      fn()
+      var end = new Date().getTime()
+      originalthis.baseline += duration
+ 
+      var nextTick = duration - (end - originalthis.baseline)
+      if(nextTick<0){
+         nextTick = 0
+      }
+    
+      originalthis.timer = setTimeout(function(){
+         originalthis.run(end)
+      }, nextTick)
+   }
+
+   this.stop = function(){
+      clearTimeout(originalthis.timer)
+      running=false;
+   }
+
+   }
+}
+
+
+
+
+
+
+
 function countDown() {
-var timeleft = 10;
-var downloadTimer = setInterval(function(){
-  if(timeleft <= 0){
-    clearInterval(downloadTimer);
+var timeleft = 9;
+var timer = new interval(1000, function(){
+	
+	  console.log(timeleft + " " + new Date().getTime())
+	console.log(timeleft)
+  if(timeleft < 1){
+doColorChange();
+    timer.stop();
   }
-  document.getElementById("progressBar").value = 10 - timeleft + 1;
-  document.getElementById("secs").innerText = timeleft - 1;
+  document.getElementById("progressBar").value = 10 - timeleft;
+  document.getElementById("secs").innerText = timeleft;
   timeleft -= 1;
-}, 1000);
+});
+timer.run();
 }
 
 
