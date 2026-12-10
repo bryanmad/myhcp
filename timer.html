@@ -69,7 +69,7 @@ progress::-moz-progress-bar {
   margin: 10px 0;
   box-sizing: border-box;
   font-size: 10vw;
-  color: blue;
+  color: white;
 }
 </style>
 
@@ -77,17 +77,15 @@ progress::-moz-progress-bar {
 
 <body>
 
-<div>Time: </div><input type="text" id="time">
+<div>Time: </div><input type="text" id="time" value="17:30">
 <br><br>
-<div>ms: </div><input type="text" id="ms">
+<div>ms: </div><input type="text" id="ms" value="250">
 <br><br>
 <button id="button">go</button>
 <br>
-<div id="demo"></div>
-<br>
 <progress value="0" max="10" id="progressBar"></progress>
 <br>
-<div id="secs">xxx</div>
+<div id="secs">0</div>
 <br><br>
 <script>
 
@@ -99,7 +97,6 @@ document.body.addEventListener("click", function (e) {
 document.getElementById("button").addEventListener("click", function (e) {
    var t = document.getElementById("time").value;
    var ms = document.getElementById("ms").value;	
-   document.getElementById("demo").innerText = t + " - " + ms;
    runAtSpecificTime(t, ms)
 });
 
