@@ -35,9 +35,37 @@ input[type=text] {
   font-size: 3vw;
 }
 
+
+progress {
+  border-radius: 7px; 
+  width: 80%;
+  height: 10.5vh;
+  //margin-left: -11.5%;
+  //box-shadow: 1px 1px 4px rgba( 0, 0, 0, 0.2 );
+  //margin-left: -11.5%;
+   padding-top: 12px;
+   padding-bottom: 12px;
+}
+
+progress::-webkit-progress-bar {
+  background-color: dodgerBlue;
+  //border-radius: 7px;
+  height:7vh;
+}
+progress::-webkit-progress-value {
+  background-color: blue;
+  //border-radius: 7px;
+  box-shadow: 1px 1px 5px 3px rgba( 255, 0, 0, 0.8 );
+}
+progress::-moz-progress-bar {
+ background-color: dodgerBlue;
+  //border-radius: 7px;
+  height:7vh;
+}
+
 #progressBar {
   width: 100%;
-  padding: 12px;
+  //padding: 12px;
   margin: 10px 0;
   box-sizing: border-box;
   font-size: 3vw;
@@ -48,7 +76,7 @@ input[type=text] {
   padding: 12px;
   margin: 10px 0;
   box-sizing: border-box;
-  font-size: 6vw;
+  font-size: 10vw;
   color: blue;
 }
 </style>
@@ -139,7 +167,7 @@ var mins = time.split(":")[1];
 
 function doColorChange() {
 
-document.body.style.background = "yellow";
+document.body.style.background = "cyan";
 }
 
 
